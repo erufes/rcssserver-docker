@@ -6,7 +6,17 @@ Imagem Docker do [rcssserver](https://github.com/rcsoccersim/rcssserver), o serv
 - Base: Ubuntu 24.04. Compilação em multi-stage: a imagem final leva só os binários e a `zlib`.
 - Roda como usuário sem privilégios (`ubuntu`, uid 1000).
 
-## Build
+## Imagem pronta
+
+A cada push na `main`, o GitHub Actions publica a imagem no GitHub Container Registry:
+
+```bash
+docker pull ghcr.io/erufes/rcssserver          # última versão
+docker pull ghcr.io/erufes/rcssserver:19.0.0   # versão específica do servidor
+docker tag ghcr.io/erufes/rcssserver erus/rcssserver   # nome usado nos exemplos abaixo
+```
+
+## Build local
 
 ```bash
 docker build -t erus/rcssserver .
