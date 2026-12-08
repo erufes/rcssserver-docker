@@ -1,7 +1,8 @@
 # Imagem do rcssserver (servidor da RoboCup Soccer Simulation 2D).
 #
 # Build:  docker build -t erus/rcssserver .
-# Uso:    docker run --rm -p 6000-6002:6000-6002/udp -v ./logs:/logs:z erus/rcssserver
+# Uso:    docker run --rm --network host -v ./logs:/logs:z erus/rcssserver
+#         (não use -p: o servidor troca de porta por cliente e o NAT do Docker quebra isso)
 #
 # Qualquer argumento extra vira parâmetro do servidor, por exemplo:
 #   docker run ... erus/rcssserver server::auto_mode=true server::synch_mode=true
